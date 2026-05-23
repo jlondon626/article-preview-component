@@ -1,0 +1,252 @@
+$grey-900: hsl(217, 19%, 35%);
+$grey-500: hsl(214, 17%, 51%);
+$grey-400: hsl(212, 23%, 69%);
+$grey-200: hsl(210, 46%, 95%);
+$white: hsl(0, 100%, 100%);
+
+$layout-breakpoint: 600px;
+
+$text-preset-1: (
+    font-size: 1.25rem,
+    font-weight: 600,
+    line-height: 1.3,
+    letter-spacing: 0.25px,
+    font-family: ('Manrope', sans-serif)
+);
+
+$text-preset-2-bold: (
+    font-size: 0.8125rem,
+    font-weight: 600,
+    line-height: 1.4,
+    letter-spacing: 0.12%,
+    font-family: ('Manrope', sans-serif)
+);
+
+$text-preset-2-regular: (
+    font-size: 0.8125rem,
+    line-height: 1.4,
+    letter-spacing: 0.12%,
+    font-family: ('Manrope', sans-serif)
+);
+
+$text-preset-3: (
+    font-size: 0.6875rem,
+    line-height: 1.4,
+    letter-spacing: 25%,
+    font-family: ('Manrope', sans-serif)
+);
+
+@mixin text-preset($preset) {
+    font-size: map-get($preset, font-size);
+    line-height: map-get($preset, line-height);
+    letter-spacing: map-get($preset, letter-spacing);
+    font-family: map-get($preset, font-family);
+    font-weight: map-get($preset, font-weight);
+}
+
+body {
+    background-color: $grey-200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.article-preview {
+    background-color: $white;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    width: clamp(300px, 90vw, 730px);
+    overflow: visible;
+
+    @media (min-width: $layout-breakpoint) {
+        flex-direction: row;
+        max-width: 730px;
+    }
+
+    .article-image {
+        height: auto;
+        object-fit: cover;
+        object-position: left center;
+        border-radius: 10px 10px 0 0;
+        
+        @media (min-width: $layout-breakpoint) {
+            width: 40%;
+            border-radius: 10px 0 0 10px;
+        }
+    }
+
+    .article-content {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        @media (min-width: $layout-breakpoint) {
+            padding: 40px;
+        }
+
+        .article-title {
+            @include text-preset($text-preset-1);
+            color: $grey-900;
+            margin-bottom: 15px;
+        }
+
+        .article-description {
+            @include text-preset($text-preset-2-regular);
+            color: $grey-500;
+            margin-bottom: 20px;
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 20px 20px 0px 20px;
+
+            .author-image {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                margin-right: 15px;
+            }
+
+            .author-name {
+                @include text-preset($text-preset-2-bold);
+                color: $grey-900;
+            }
+
+            .author-date {
+                @include text-preset($text-preset-2-regular);
+                color: $grey-400;
+            }
+
+            .share-button {
+                margin-left: auto;
+                background-color: $grey-200;
+                border: none;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: $grey-400;
+                    img {
+                        filter: brightness(0) invert(100%);
+                    }
+                }
+
+            }
+
+            .share-options {
+                display: none;
+                align-items: center;
+                position: absolute;
+                background-color: $grey-900;
+                border-radius: 5px;
+                bottom: 80%;
+                right: 0;
+                transform: translateX(29%);
+                padding: 12px;
+    
+                .share-option {
+                    display: flex;
+                    align-items: center;
+                    
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                    
+                    
+                    img {
+                        width: 15px;
+                        height: 15px;
+                        margin: 0px 7.5px;
+                    }
+                    
+                }
+                span {
+                    @include text-preset($text-preset-3);
+                    color: $grey-400;
+                    margin: 0px 15px;
+                    text-transform: uppercase;
+                    user-select: none;
+                }
+            }
+
+            @media (max-width: ($layout-breakpoint - 1px)) {
+                &.active {
+                    background-color: $grey-900;
+                    border-radius: 0 0 10px 10px;
+                    margin: 0 -20px -20px;
+                    padding: 20px 40px 20px 40px;
+                }
+
+                &.active .author-image,
+                &.active .author-info {
+                    display: none;
+                }
+
+                &.active .share-options {
+                    display: flex;
+                    position: absolute;
+                    transform: none;
+                    left: 0;
+                    bottom: auto;
+                    border-radius: 0 0 10px 10px;
+                }
+
+                &.active .share-button {
+                    position: relative;
+                    z-index: 1;
+                    background-color: $grey-500;
+                }
+
+                .share-options {
+                    right: 80px;
+                    left: 0;
+                    
+                    span {
+                        font-size: 16px;
+                        margin-right: auto;
+                    }
+
+                    .share-option {
+                        img {
+                            width: 20px;
+                            height: auto;
+                        }
+                    }
+
+                }
+
+                
+            }
+
+            @media (min-width: $layout-breakpoint) {
+                padding-left: 0;
+
+                &.active .share-options {
+                    display: flex;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 100%;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        border-width: 5px;
+                        border-style: solid;
+                        border-color: $grey-900 transparent transparent transparent;
+                    }
+                }
+            }   
+        }
+
+    }
+}

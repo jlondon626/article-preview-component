@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="normalise.css">
+  <link rel="stylesheet" href="styles.css">
+  
+  <title>Frontend Mentor | Article preview component</title>
+  <script src="script.js" defer></script>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="article-preview">
+      <img src="./images/drawers.jpg" alt="Green drawers with decor on top" class="article-image">
+      <div class="article-content">
+        <h2 class="article-title">Shift the overall look and feel by adding these wonderful touches to furniture in your home</h2>
+        <p class="article-description">
+          Ever been in a room and felt like something was missing? Perhaps 
+          it felt slightly bare and uninviting. I’ve got some simple tips 
+          to help you make any room feel complete.
+        </p>
+        <div class="article-author">
+          <img src="./images/avatar-michelle.jpg" alt="Michelle Appleton" class="author-image" />
+          <div class="author-info">
+            <p class="author-name">Michelle Appleton</p>
+            <p class="author-date">28 Jun 2020</p>
+          </div>
+          <button id="share-button" class="share-button">
+            <img src="./images/icon-share.svg" alt="Share article" aria-expanded="false">
+          </button>
+          <div id="share-options" class="share-options">
+            <span class="share-text">Share</span>
+            <a href="#" class="share-option">
+              <img src="./images/icon-facebook.svg" alt="Share on Facebook">
+            </a>
+            <a href="#" class="share-option">
+              <img src="./images/icon-twitter.svg" alt="Share on Twitter">
+            </a>
+            <a href="#" class="share-option">
+              <img src="./images/icon-pinterest.svg" alt="Share on Pinterest">
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
