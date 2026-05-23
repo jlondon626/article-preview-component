@@ -165,6 +165,9 @@ body {
     z-index: 1;
     background-color: hsl(214, 17%, 51%);
   }
+  .article-preview .article-content .article-author.active .share-button img {
+    filter: brightness(0) invert(100%);
+  }
   .article-preview .article-content .article-author .share-options {
     right: 80px;
     left: 0;

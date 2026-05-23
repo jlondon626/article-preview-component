@@ -205,6 +205,10 @@ body {
                     position: relative;
                     z-index: 1;
                     background-color: $grey-500;
+
+                    img {
+                        filter: brightness(0) invert(100%);
+                    }
                 }
 
                 .share-options {
@@ -220,6 +224,7 @@ body {
                         img {
                             width: 20px;
                             height: auto;
+
                         }
                     }
 
